@@ -3,18 +3,17 @@ import { motion, useScroll, useSpring } from 'motion/react';
 
 export interface PageSegment {
   id: string;
-  number: string;
   label: string;
 }
 
 export const PAGE_SEGMENTS: PageSegment[] = [
-  { id: 'top', number: '00', label: 'Overview' },
-  { id: 'about', number: '01', label: 'About' },
-  { id: 'history', number: '02', label: 'History' },
-  { id: 'vision', number: '03', label: 'Vision' },
-  { id: 'committee', number: '04', label: 'Committee' },
-  { id: 'festival', number: '05', label: 'Festival' },
-  { id: 'join', number: '06', label: 'Join' },
+  { id: 'top', label: 'Overview' },
+  { id: 'about', label: 'About' },
+  { id: 'history', label: 'History' },
+  { id: 'vision', label: 'Vision' },
+  { id: 'committee', label: 'Committee' },
+  { id: 'festival', label: 'Festival' },
+  { id: 'join', label: 'Join' },
 ];
 
 export function PageSegmentIndicator() {
@@ -68,9 +67,9 @@ export function PageSegmentIndicator() {
         className="fixed top-0 left-0 right-0 h-[3px] bg-[#CCFF00] origin-left z-50 pointer-events-none"
       />
 
-      {/* Desktop Right-Edge Page Segment Navigator */}
+      {/* Desktop Right-Edge Page Navigator (clean labels only, no numbers) */}
       <aside
-        aria-label="Page section indicator"
+        aria-label="Page section navigation"
         className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-1.5"
       >
         <div
@@ -81,11 +80,8 @@ export function PageSegmentIndicator() {
           }`}
         >
           <div className="pb-2.5 mb-2.5 border-b border-current/12 text-right">
-            <p className="text-[10px] font-mono uppercase tracking-widest opacity-60">
-              Segment
-            </p>
-            <p className="text-xs font-mono font-medium tabular-nums mt-0.5">
-              {activeSegment.number} · {activeSegment.label}
+            <p className="text-[11px] font-medium tracking-wide">
+              {activeSegment.label}
             </p>
           </div>
 
@@ -98,11 +94,9 @@ export function PageSegmentIndicator() {
                   type="button"
                   onClick={() => scrollToSection(seg.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`group flex items-center justify-end gap-2.5 py-1 px-2 rounded text-right transition-colors cursor-pointer ${
+                  className={`group flex items-center justify-end gap-2.5 py-1 px-2.5 rounded text-right transition-colors cursor-pointer ${
                     isActive
-                      ? isDarkSection
-                        ? 'bg-[#CCFF00] text-[#0B1033] font-semibold'
-                        : 'bg-[#CCFF00] text-[#0B1033] font-semibold'
+                      ? 'bg-[#CCFF00] text-[#0B1033] font-semibold'
                       : isDarkSection
                         ? 'text-slate-300/75 hover:text-white'
                         : 'text-[#434B6B] hover:text-[#0B1033]'
@@ -110,12 +104,15 @@ export function PageSegmentIndicator() {
                 >
                   <span className="text-[11px] whitespace-nowrap">{seg.label}</span>
                   <span
-                    className={`font-mono text-[10px] tabular-nums transition-all ${
-                      isActive ? 'opacity-100' : 'opacity-45 group-hover:opacity-80'
+                    aria-hidden="true"
+                    className={`h-1.5 rounded-full transition-all ${
+                      isActive
+                        ? 'w-3 bg-[#0B1033]'
+                        : isDarkSection
+                          ? 'w-1.5 bg-white/35 group-hover:bg-white/75'
+                          : 'w-1.5 bg-[#0B1033]/25 group-hover:bg-[#0B1033]/65'
                     }`}
-                  >
-                    {seg.number}
-                  </span>
+                  />
                 </button>
               );
             })}

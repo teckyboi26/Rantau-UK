@@ -1,3 +1,21 @@
+import heroFestivalImg from '../assets/images/hero_festival_refined_1796471625543.jpg';
+import bloomsburyMail1998Img from '../assets/images/scene_bloomsbury_mail_1998_1796471624892.jpg';
+import jalanMakanImg from '../assets/images/carousel_jalan_makan_1796471624615.jpg';
+import culturalStageImg from '../assets/images/carousel_cultural_stage_1796471625843.jpg';
+import satayGrillImg from '../assets/images/festival_satay_grill_1796470646902.jpg';
+import pasarMalamImg from '../assets/images/carousel_pasar_malam_lights_1796471624976.jpg';
+import wauCraftImg from '../assets/images/carousel_wau_craft_1796471625877.jpg';
+import history1998Img from '../assets/images/history_bloomsbury_1998_1796470655631.jpg';
+import history2001Img from '../assets/images/history_2001_church_hall_1796473835199.jpg';
+import history2006Img from '../assets/images/history_2006_uk_network_1796473840343.jpg';
+import history2012Img from '../assets/images/history_2012_welfare_desk_1796473844112.jpg';
+import history2017Img from '../assets/images/history_2017_arrival_buddy_1796473843435.jpg';
+import history2020Img from '../assets/images/history_2020_rantau_home_1796473840962.jpg';
+import history2023Img from '../assets/images/hero_festival_rantau_1796470646910.jpg';
+import history2026Img from '../assets/images/history_2026_community_today_1796473841637.jpg';
+import mapLondonRiversideImg from '../assets/images/map_london_riverside_1796477225302.jpg';
+import mapUkChaptersImg from '../assets/images/map_uk_chapters_1796477227575.jpg';
+
 export interface KeyFact {
   value: string;
   label: string;
@@ -66,25 +84,25 @@ export interface ChapterInfo {
 }
 
 export const GENERATED_IMAGES = {
-  heroFestival: '/src/assets/images/hero_festival_refined_1796471625543.jpg',
-  bloomsburyMail1998: '/src/assets/images/scene_bloomsbury_mail_1998_1796471624892.jpg',
-  jalanMakan: '/src/assets/images/carousel_jalan_makan_1796471624615.jpg',
-  culturalStage: '/src/assets/images/carousel_cultural_stage_1796471625843.jpg',
-  satayGrill: '/src/assets/images/festival_satay_grill_1796470646902.jpg',
-  pasarMalam: '/src/assets/images/carousel_pasar_malam_lights_1796471624976.jpg',
-  wauCraft: '/src/assets/images/carousel_wau_craft_1796471625877.jpg',
+  heroFestival: heroFestivalImg,
+  bloomsburyMail1998: bloomsburyMail1998Img,
+  jalanMakan: jalanMakanImg,
+  culturalStage: culturalStageImg,
+  satayGrill: satayGrillImg,
+  pasarMalam: pasarMalamImg,
+  wauCraft: wauCraftImg,
   // Unique documentary photographs for each of the 8 History years
-  history1998: '/src/assets/images/scene_bloomsbury_mail_1998_1796471624892.jpg',
-  history2001: '/src/assets/images/history_2001_church_hall_1796473835199.jpg',
-  history2006: '/src/assets/images/history_2006_uk_network_1796473840343.jpg',
-  history2012: '/src/assets/images/history_2012_welfare_desk_1796473844112.jpg',
-  history2017: '/src/assets/images/history_2017_arrival_buddy_1796473843435.jpg',
-  history2020: '/src/assets/images/history_2020_rantau_home_1796473840962.jpg',
-  history2023: '/src/assets/images/hero_festival_rantau_1796470646910.jpg',
-  history2026: '/src/assets/images/history_2026_community_today_1796473841637.jpg',
+  history1998: history1998Img,
+  history2001: history2001Img,
+  history2006: history2006Img,
+  history2012: history2012Img,
+  history2017: history2017Img,
+  history2020: history2020Img,
+  history2023: history2023Img,
+  history2026: history2026Img,
   // Zero-API-key high-resolution cartographic maps
-  mapLondonRiverside: '/src/assets/images/map_london_riverside_1796477225302.jpg',
-  mapUkChapters: '/src/assets/images/map_uk_chapters_1796477227575.jpg',
+  mapLondonRiverside: mapLondonRiversideImg,
+  mapUkChapters: mapUkChaptersImg,
 } as const;
 
 export interface CultureSlide {
@@ -307,22 +325,22 @@ export const RANTAU_CONTENT = {
       'To connect, support and celebrate Malaysians across the UK, so no one has to find their way alone.',
     commitments: [
       {
-        index: '01',
+        index: '1',
         title: 'Connect',
         body: 'Link every campus society and regional association into one network.',
       },
       {
-        index: '02',
+        index: '2',
         title: 'Support',
         body: 'Make sure no Malaysian in the UK faces a crisis alone.',
       },
       {
-        index: '03',
+        index: '3',
         title: 'Celebrate',
         body: 'Keep every festival, language and tradition of Malaysia alive here.',
       },
       {
-        index: '04',
+        index: '4',
         title: 'Give back',
         body: 'Help members build careers and contribute in the UK and back home.',
       },

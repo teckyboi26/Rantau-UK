@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
 /**
- * Original geometric Wau Bulan (Malaysian moon kite) & Songket diamond mark
+ * Simplified, iconic geometric Rantau UK monogram emblem
  * strictly styled in the 3-colour 50/40/10 palette (#F5F6FA, #0B1033, #CCFF00).
+ * Matches /public/favicon.svg for consistent identity across site and browser tabs.
  */
 export function RantauWauMark({
   className = 'w-7 h-7',
@@ -11,37 +12,23 @@ export function RantauWauMark({
   className?: string;
   variant?: 'navy' | 'light';
 }) {
-  const strokePrimary = variant === 'light' ? '#F5F6FA' : '#0B1033';
-  const accentElectric = '#CCFF00';
+  const tileFill = variant === 'light' ? '#F5F6FA' : '#0B1033';
+  const letterFill = variant === 'light' ? '#0B1033' : '#F5F6FA';
 
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      {/* Subtle 10% accent halo shot behind the Wau */}
-      <circle cx="20" cy="20" r="15" fill={accentElectric} fillOpacity={variant === 'light' ? '0.16' : '0.35'} />
-      {/* Upper wing of Wau Bulan */}
+      <rect width="64" height="64" rx="16" fill={tileFill} />
       <path
-        d="M20 5C25.5 8.5 31.5 11.5 35 16.5C30 19 25 20 20 20C15 20 10 19 5 16.5C8.5 11.5 14.5 8.5 20 5Z"
-        stroke={strokePrimary}
-        strokeWidth="1.8"
-        strokeLinejoin="round"
+        d="M19 47V17H34.5C41.4 17 46 21 46 27.2C46 31.9 43.2 35.4 38.4 36.7L47 47H38.6L31 37.4H26V47H19ZM26 31.6H34C37.4 31.6 39.2 29.9 39.2 27.2C39.2 24.5 37.4 22.8 34 22.8H26V31.6Z"
+        fill={letterFill}
       />
-      {/* Lower crescent moon tail */}
-      <path
-        d="M9.5 25.5C12.5 31 16.2 34 20 34C23.8 34 27.5 31 30.5 25.5C27.2 28.2 23.8 29.4 20 29.4C16.2 29.4 12.8 28.2 9.5 25.5Z"
-        fill={accentElectric}
-        stroke={strokePrimary}
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      {/* Spine & Songket central diamond */}
-      <line x1="20" y1="5" x2="20" y2="34" stroke={strokePrimary} strokeWidth="1.5" />
-      <path d="M20 11L24 15L20 19L16 15L20 11Z" fill={strokePrimary} />
+      <circle cx="48" cy="16" r="5" fill="#CCFF00" />
     </svg>
   );
 }
@@ -72,52 +59,49 @@ export function SongketDivider({ dark = false }: { dark?: boolean }) {
 }
 
 /**
- * Curated editorial monogram portrait for committee cards using subtle woven
- * Songket geometry with a controlled 10% chartreuse accent shot from behind.
+ * Clean placeholder portrait silhouette for committee and member profile slots
+ * in the 3-colour 50/40/10 palette (#F5F6FA, #0B1033, #CCFF00).
  */
 export function CommitteeMonogram({
-  initials,
-  seed,
   hometown,
+  size = 'md',
 }: {
-  initials: string;
-  seed: number;
+  initials?: string;
+  seed?: number;
   hometown: string;
+  size?: 'sm' | 'md';
 }) {
-  const patternOffset = (seed * 7) % 18;
+  const boxSize = size === 'sm' ? 'w-10 h-10 rounded-full' : 'w-14 h-14 rounded-xl';
 
   return (
     <div className="relative shrink-0">
       <div
-        className="absolute -inset-1 rounded-lg bg-[#CCFF00]/60 blur-[6px] opacity-40"
+        className={`absolute -inset-1 ${size === 'sm' ? 'rounded-full' : 'rounded-xl'} bg-[#CCFF00]/55 blur-[6px] opacity-35`}
         aria-hidden="true"
       />
       <div
-        className="relative w-14 h-14 rounded-lg overflow-hidden flex items-center justify-center bg-[#0B1033] border border-[#0B1033]/15 select-none"
-        aria-label={`Portrait monogram for member from ${hometown}`}
+        className={`relative ${boxSize} overflow-hidden flex items-end justify-center bg-[#0B1033] border border-[#0B1033]/15 select-none`}
+        role="img"
+        aria-label={`Placeholder profile silhouette for member from ${hometown}`}
       >
         <svg
-          viewBox="0 0 56 56"
-          className="absolute inset-0 w-full h-full opacity-30"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-full"
           aria-hidden="true"
         >
+          {/* Subtle electric chartreuse ambient glow behind silhouette */}
+          <circle cx="32" cy="24" r="18" fill="#CCFF00" fillOpacity="0.14" />
+          {/* Head silhouette */}
+          <circle cx="32" cy="23.5" r="10.5" fill="#F5F6FA" fillOpacity="0.92" />
+          {/* Shoulders & torso silhouette */}
           <path
-            d={`M0 ${14 + patternOffset} L28 0 L56 ${14 + patternOffset} L28 56 Z`}
-            stroke="#CCFF00"
-            strokeWidth="1.2"
-            fill="none"
+            d="M11 64C11 49.6406 20.402 40 32 40C43.598 40 53 49.6406 53 64H11Z"
+            fill="#F5F6FA"
+            fillOpacity="0.92"
           />
-          <path
-            d="M28 6 L50 28 L28 50 L6 28 Z"
-            stroke="#F5F6FA"
-            strokeWidth="0.9"
-            fill="none"
-          />
-          <circle cx="28" cy="28" r="14" stroke="#CCFF00" strokeWidth="0.7" fill="none" />
         </svg>
-        <span className="relative font-serif text-lg font-medium tracking-wide text-[#F5F6FA]">
-          {initials}
-        </span>
       </div>
     </div>
   );

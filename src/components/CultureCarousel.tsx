@@ -58,8 +58,8 @@ export function CultureCarousel({
             Inside Festival Rantau
           </h3>
         </div>
-        <span className="font-mono text-xs text-slate-300 tabular-nums">
-          0{index + 1} / 0{total}
+        <span className="num-editorial text-sm font-bold text-[#CCFF00]">
+          {index + 1} / {total}
         </span>
       </div>
 

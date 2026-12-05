@@ -4,6 +4,8 @@
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-num-display: "Big Shoulders Display", Impact, sans-serif;
+  --font-num-editorial: "Syne", system-ui, sans-serif;
 
   /* Strict 3-Colour System (50% Porcelain / 40% Midnight Navy / 10% Electric Pandan Chartreuse) */
   --color-rantau-canvas: #F5F6FA;
@@ -41,6 +43,26 @@
   }
 }
 
+/* Expressive Numeral Styles */
+.num-display {
+  font-family: var(--font-num-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+}
+
+.num-editorial {
+  font-family: var(--font-num-editorial);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+.num-time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
 .songket-subtle-grid {
   background-image: radial-gradient(rgba(11, 16, 51, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -68,32 +90,4 @@
     rgba(204, 255, 0, 0.16) 48%,
     transparent 74%
   );
-}
-
-/* Editorial Leaflet map control theming */
-.leaflet-container {
-  font-family: var(--font-sans) !important;
-  background-color: #0b1033 !important;
-  z-index: 10;
-}
-
-.leaflet-control-zoom a {
-  background-color: #0b1033 !important;
-  color: #f5f6fa !important;
-  border-color: rgba(245, 246, 250, 0.18) !important;
-}
-
-.leaflet-control-zoom a:hover {
-  background-color: #ccff00 !important;
-  color: #0b1033 !important;
-}
-
-.leaflet-control-attribution {
-  background: rgba(11, 16, 51, 0.85) !important;
-  color: rgba(245, 246, 250, 0.72) !important;
-  font-size: 10px !important;
-}
-
-.leaflet-control-attribution a {
-  color: #ccff00 !important;
 }
