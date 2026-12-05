@@ -1,0 +1,6 @@
+{
+  "name": "Rantau UK — Malaysian Diaspora Network UK",
+  "description": "Demo website for Rantau UK (fictional Malaysian diaspora network in the UK) featuring its history, mission, volunteer committee, and Festival Rantau 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
