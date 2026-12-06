@@ -205,11 +205,13 @@ export function CultureCarousel({
               </div>
               <div className="p-2.5">
                 <p
-                  className={`text-[10px] font-mono ${
+                  className={`text-[11px] flex items-center gap-1.5 ${
                     active ? 'text-[#CCFF00]' : 'text-slate-400'
                   }`}
                 >
-                  0{idx + 1} · {slide.category}
+                  <span className="num-editorial font-bold">{idx + 1}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono text-[10px] truncate">{slide.category}</span>
                 </p>
                 <p className="text-xs font-medium text-white truncate mt-0.5">
                   {slide.title.split(':')[0]}

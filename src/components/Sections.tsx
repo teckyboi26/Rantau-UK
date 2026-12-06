@@ -131,8 +131,8 @@ export function HeroSection({ onOpenModal }: SectionActionProps) {
         {/* Full-Width 5-Column Key Facts Strip below Hero Split */}
         <div className="mt-12 pt-8 border-t border-[#0B1033]/12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
           {about.keyFacts.map((fact) => (
-            <div key={fact.label} className="space-y-1">
-              <p className="font-mono text-2xl sm:text-3xl font-medium text-[#0B1033] tabular-nums tracking-tight">
+            <div key={fact.label} className="space-y-1.5">
+              <p className="num-display text-4xl sm:text-5xl font-bold text-[#0B1033]">
                 {fact.value}
               </p>
               <p className="text-xs sm:text-sm text-[#434B6B]">{fact.label}</p>
@@ -220,8 +220,11 @@ export function AboutSection({ onOpenModal }: SectionActionProps) {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#434B6B]">
                       <span className="font-semibold text-[#0B1033]">{activeChapter.name}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">
-                        {activeChapter.associations} affiliated associations
+                      <span>
+                        <span className="num-editorial font-bold text-[#0B1033]">
+                          {activeChapter.associations}
+                        </span>{' '}
+                        affiliated associations
                       </span>
                     </div>
                     <p className="text-sm text-[#0B1033]">{activeChapter.focus}</p>
@@ -260,10 +263,13 @@ export function AboutSection({ onOpenModal }: SectionActionProps) {
                     <p className="font-serif italic text-base sm:text-lg text-[#0B1033] leading-relaxed">
                       &ldquo;{item.quote}&rdquo;
                     </p>
-                    <footer className="mt-3 text-xs text-[#434B6B] flex flex-wrap items-center gap-x-2">
-                      <span className="font-semibold text-[#0B1033]">{item.name}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{item.context}</span>
+                    <footer className="mt-4 flex items-center gap-3">
+                      <CommitteeMonogram hometown={item.context} size="sm" />
+                      <div className="text-xs text-[#434B6B] flex flex-wrap items-center gap-x-2">
+                        <span className="font-semibold text-[#0B1033]">{item.name}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{item.context}</span>
+                      </div>
                     </footer>
                   </blockquote>
                 ))}
@@ -357,7 +363,7 @@ export function HistorySection() {
                       : 'bg-white text-[#434B6B] border-[#0B1033]/12 hover:border-[#0B1033]/40 hover:text-[#0B1033]'
                   }`}
                 >
-                  <span className="block font-mono text-sm font-medium tabular-nums">
+                  <span className="block num-editorial text-sm font-bold">
                     {m.year}
                   </span>
                   <span
@@ -417,7 +423,7 @@ export function HistorySection() {
                 <div className="lg:col-span-6 p-7 sm:p-10 lg:pr-16 flex flex-col justify-between gap-6">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-4 border-b border-[#0B1033]/10 pb-3">
-                      <span className="font-mono text-4xl sm:text-5xl font-medium text-[#0B1033] tabular-nums">
+                      <span className="num-display text-5xl sm:text-6xl font-bold text-[#0B1033]">
                         {activeMilestone.year}
                       </span>
                       <span className="text-xs font-mono tracking-wider text-[#0B1033] bg-[#CCFF00] px-2 py-0.5 rounded-sm font-semibold">
@@ -495,7 +501,7 @@ export function HistorySection() {
                     }`}
                   />
                   <span
-                    className={`absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm font-mono text-xs font-semibold tabular-nums ${
+                    className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-sm num-editorial text-xs font-bold ${
                       isSelected
                         ? 'bg-[#CCFF00] text-[#0B1033]'
                         : 'bg-[#0B1033]/85 text-[#F5F6FA]'
@@ -572,7 +578,7 @@ export function VisionMissionSection() {
               key={item.title}
               className="p-6 rounded-xl bg-[#F5F6FA] border border-[#0B1033]/10 space-y-3"
             >
-              <span className="inline-block font-mono text-xs font-semibold text-[#0B1033] bg-[#CCFF00] px-2 py-0.5 rounded-sm tabular-nums">
+              <span className="inline-block num-editorial text-sm font-extrabold text-[#0B1033] bg-[#CCFF00] px-2.5 py-0.5 rounded-sm">
                 {item.index}
               </span>
               <h3 className="font-serif text-2xl text-[#0B1033]">{item.title}</h3>
@@ -790,8 +796,8 @@ export function FestivalSection({ onOpenModal }: SectionActionProps) {
         {/* Last Year 2026 Proof Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-7 border-y border-white/12">
           {flagshipEvent.lastYear.map((stat) => (
-            <div key={stat.label} className="space-y-1">
-              <p className="font-mono text-3xl sm:text-4xl font-medium text-[#CCFF00] tabular-nums">
+            <div key={stat.label} className="space-y-1.5">
+              <p className="num-display text-5xl sm:text-6xl font-bold text-[#CCFF00]">
                 {stat.value}
               </p>
               <p className="text-xs sm:text-sm text-slate-300">{stat.label}</p>
@@ -846,7 +852,7 @@ export function FestivalSection({ onOpenModal }: SectionActionProps) {
                   key={`${activeProgramme.id}-${slot.time}`}
                   className="py-4 first:pt-1 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
                 >
-                  <div className="sm:col-span-3 flex items-center gap-2 font-mono text-sm text-[#CCFF00] tabular-nums">
+                  <div className="sm:col-span-3 flex items-center gap-2 num-time text-sm font-medium text-[#CCFF00]">
                     <Clock className="w-3.5 h-3.5 shrink-0 opacity-85" />
                     <span>{slot.time}</span>
                   </div>
@@ -889,7 +895,7 @@ export function FestivalSection({ onOpenModal }: SectionActionProps) {
                     <p className="text-xs text-[#434B6B] mt-0.5">{tier.note}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-lg font-medium text-[#0B1033] tabular-nums">
+                    <span className="num-editorial text-xl font-bold text-[#0B1033]">
                       {tier.priceLabel}
                     </span>
                     <button

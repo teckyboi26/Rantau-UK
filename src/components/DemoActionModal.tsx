@@ -245,7 +245,7 @@ export function DemoActionModal({
 
                     <div className="flex items-center justify-between text-sm bg-[#F5F6FA] px-4 py-3 rounded-lg">
                       <span className="text-[#434B6B]">Estimated demo total</span>
-                      <span className="font-mono font-semibold text-[#0B1033] tabular-nums">
+                      <span className="num-editorial text-base font-bold text-[#0B1033]">
                         {estimatedTotal === 0 ? 'Free' : `£${estimatedTotal}.00`}
                       </span>
                     </div>

@@ -1,20 +1,14 @@
-import heroFestivalImg from '../assets/images/hero_festival_refined_1796471625543.jpg';
-import bloomsburyMail1998Img from '../assets/images/scene_bloomsbury_mail_1998_1796471624892.jpg';
-import jalanMakanImg from '../assets/images/carousel_jalan_makan_1796471624615.jpg';
-import culturalStageImg from '../assets/images/carousel_cultural_stage_1796471625843.jpg';
+import heroFestivalImg from '../assets/images/hero_festival_rantau_1796470646910.jpg';
+import bloomsburyMail1998Img from '../assets/images/history_bloomsbury_1998_1796470655631.jpg';
+import jalanMakanImg from '../assets/images/carousel_jalan_makan_1796571097507.jpg';
+import culturalStageImg from '../assets/images/carousel_cultural_stage_1796571097931.jpg';
 import satayGrillImg from '../assets/images/festival_satay_grill_1796470646902.jpg';
-import pasarMalamImg from '../assets/images/carousel_pasar_malam_lights_1796471624976.jpg';
-import wauCraftImg from '../assets/images/carousel_wau_craft_1796471625877.jpg';
-import history1998Img from '../assets/images/history_bloomsbury_1998_1796470655631.jpg';
-import history2001Img from '../assets/images/history_2001_church_hall_1796473835199.jpg';
-import history2006Img from '../assets/images/history_2006_uk_network_1796473840343.jpg';
-import history2012Img from '../assets/images/history_2012_welfare_desk_1796473844112.jpg';
-import history2017Img from '../assets/images/history_2017_arrival_buddy_1796473843435.jpg';
-import history2020Img from '../assets/images/history_2020_rantau_home_1796473840962.jpg';
-import history2023Img from '../assets/images/hero_festival_rantau_1796470646910.jpg';
-import history2026Img from '../assets/images/history_2026_community_today_1796473841637.jpg';
-import mapLondonRiversideImg from '../assets/images/map_london_riverside_1796477225302.jpg';
-import mapUkChaptersImg from '../assets/images/map_uk_chapters_1796477227575.jpg';
+import pasarMalamImg from '../assets/images/festival_pasar_malam_1796470648712.jpg';
+import wauCraftImg from '../assets/images/festival_wau_kites_1796470655852.jpg';
+import historyCommunityUkImg from '../assets/images/history_community_uk_1796571098883.jpg';
+import historyLondonTodayImg from '../assets/images/history_london_today_1796571100714.jpg';
+import mapLondonRiversideImg from '../assets/images/map_london_riverside_1796571094787.jpg';
+import mapUkChaptersImg from '../assets/images/map_uk_chapters_1796571097445.jpg';
 
 export interface KeyFact {
   value: string;
@@ -91,15 +85,15 @@ export const GENERATED_IMAGES = {
   satayGrill: satayGrillImg,
   pasarMalam: pasarMalamImg,
   wauCraft: wauCraftImg,
-  // Unique documentary photographs for each of the 8 History years
-  history1998: history1998Img,
-  history2001: history2001Img,
-  history2006: history2006Img,
-  history2012: history2012Img,
-  history2017: history2017Img,
-  history2020: history2020Img,
-  history2023: history2023Img,
-  history2026: history2026Img,
+  // Verified documentary photographs for the 8 History years
+  history1998: bloomsburyMail1998Img,
+  history2001: jalanMakanImg,
+  history2006: historyCommunityUkImg,
+  history2012: satayGrillImg,
+  history2017: wauCraftImg,
+  history2020: culturalStageImg,
+  history2023: heroFestivalImg,
+  history2026: historyLondonTodayImg,
   // Zero-API-key high-resolution cartographic maps
   mapLondonRiverside: mapLondonRiversideImg,
   mapUkChapters: mapUkChaptersImg,
